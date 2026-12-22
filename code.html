@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My Jaanu 🎀💗</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Sniglet:wght@400;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --pink-bg: #fff0f6;
+      --pink-soft: #ffe3ee;
+      --pink-accent: #ff7eb3;
+      --pink-deep: #d63384;
+      --lavender: #e5d4ff;
+      --cream: #fffaf5;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 192, 224, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(229, 212, 255, 0.5) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 228, 238, 0.6) 0%, transparent 50%),
+        var(--pink-bg);
+      color: #4a2545;
+      overflow-x: hidden;
+    }
+
+    .font-sniglet {
+      font-family: 'Sniglet', cursive;
+    }
+
+    .font-hand {
+      font-family: 'Patrick Hand', cursive;
+    }
+
+    /* Subtle kawaii polka dot overlay */
+    .polka-bg {
+      background-image: radial-gradient(rgba(255, 126, 179, 0.16) 2px, transparent 2px);
+      background-size: 28px 28px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      50% { transform: scale(1.12, 0.92) rotate(2deg); opacity: 0.9; }
+    }
+
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .flame {
+      animation: flicker 0.55s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0);
+      animation: none;
+      transition: all 0.4s ease;
+    }
+
+    /* Polaroid frame styling */
+    .polaroid-card {
+      background: #fff;
+      padding: 10px 10px 28px 10px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(214, 51, 132, 0.14), 0 2px 6px rgba(0, 0, 0, 0.05);
+      border: 2px solid #ffe0ee;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .polaroid-card:hover {
+      transform: scale(1.05) rotate(0deg) !important;
+      box-shadow: 0 16px 32px rgba(214, 51, 132, 0.22);
+      z-index: 20;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 54px;
+      height: 18px;
+      border-radius: 3px;
+      opacity: 0.85;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .polaroid-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(214, 51, 132, 0.9);
+      color: #fff;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 30;
+    }
+
+    .polaroid-card:hover .polaroid-remove-btn {
+      opacity: 1;
+    }
+
+    .polaroid-remove-btn:hover {
+      transform: scale(1.12);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .tilt-1 { transform: rotate(-3deg); }
+    .tilt-2 { transform: rotate(2.5deg); }
+    .tilt-3 { transform: rotate(-2deg); }
+    .tilt-4 { transform: rotate(3.2deg); }
+    .tilt-5 { transform: rotate(-2.6deg); }
+  </style>
+</head>
+<body class="polka-bg min-h-screen relative selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Navigation Bar (Top-left label removed, buttons right-aligned) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/60 border-b border-pink-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-end gap-3">
+      <button
+        id="music-toggle-btn"
+        onclick="toggleMusic()"
+        class="px-4 py-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-700 font-medium text-sm border border-pink-300 shadow-sm transition flex items-center gap-2 cursor-pointer"
+      >
+        <span id="music-icon">🎵</span>
+        <span id="music-label">Play Music</span>
+      </button>
+      <button
+        onclick="toggleFullscreen()"
+        class="px-4 py-2 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-700 font-medium text-sm border border-purple-300 shadow-sm transition flex items-center gap-2 cursor-pointer"
+      >
+        <span>⛶</span>
+        <span>Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-16">
+
+    <!-- Hero Banner -->
+    <section class="text-center relative py-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border-2 border-pink-200 text-pink-600 text-sm font-medium shadow-sm mb-5 animate-float">
+        <span>🎀</span>
+        <span>Made with all my love for you</span>
+        <span>🖤</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-500 to-purple-500 drop-shadow-sm mb-4">
+        Happy Birthday, My Jaanu! 💗
+      </h1>
+      <p class="text-lg sm:text-xl text-pink-700/80 max-w-2xl mx-auto font-hand">
+        A tiny corner of the internet filled with bows, wishes, and all of my favorite moments of you. 🧿✨
+      </p>
+
+      <!-- Cute Mascot Row -->
+      <div class="mt-8 flex justify-center items-center gap-6 text-4xl sm:text-5xl">
+        <span class="animate-float" style="animation-delay: 0s;">🎀</span>
+        <span class="animate-float" style="animation-delay: 0.6s;">🐱</span>
+        <span class="animate-float" style="animation-delay: 1.2s;">💗</span>
+        <span class="animate-float" style="animation-delay: 1.8s;">🐰</span>
+        <span class="animate-float" style="animation-delay: 2.4s;">🖤</span>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake ("Blow Candles") Section -->
+    <section class="max-w-xl mx-auto">
+      <div class="bg-white/85 backdrop-blur-sm rounded-3xl p-8 border-2 border-pink-200 shadow-xl text-center relative overflow-hidden">
+        <div class="absolute top-3 left-4 text-2xl opacity-70">✨</div>
+        <div class="absolute top-3 right-4 text-2xl opacity-70">🎀</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-pink-600 mb-2">Make a Birthday Wish!</h2>
+        <p id="cake-status" class="text-pink-500 text-sm mb-8">Tap the candles (or button below) to blow them out 🕯️</p>
+
+        <!-- Cake Visual -->
+        <div class="relative mx-auto w-56 h-44 flex flex-col items-center justify-end cursor-pointer select-none" onclick="blowOutCandles()">
+          <!-- Candles -->
+          <div class="flex gap-6 mb-[-6px] z-10">
+            <div class="flex flex-col items-center">
+              <div class="flame w-3.5 h-5 rounded-full bg-gradient-to-t from-orange-500 via-yellow-300 to-white shadow-md shadow-yellow-300/80"></div>
+              <div class="w-2.5 h-10 bg-gradient-to-b from-pink-300 to-pink-400 rounded-t-sm border border-pink-200"></div>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="flame w-3.5 h-5 rounded-full bg-gradient-to-t from-orange-500 via-yellow-300 to-white shadow-md shadow-yellow-300/80"></div>
+              <div class="w-2.5 h-12 bg-gradient-to-b from-purple-300 to-purple-400 rounded-t-sm border border-purple-200"></div>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="flame w-3.5 h-5 rounded-full bg-gradient-to-t from-orange-500 via-yellow-300 to-white shadow-md shadow-yellow-300/80"></div>
+              <div class="w-2.5 h-10 bg-gradient-to-b from-pink-300 to-pink-400 rounded-t-sm border border-pink-200"></div>
+            </div>
+          </div>
+          <!-- Top Tier -->
+          <div class="w-36 h-14 bg-gradient-to-b from-pink-200 to-pink-300 rounded-t-2xl border-b-4 border-white relative shadow-inner">
+            <div class="absolute -top-1 left-2 right-2 flex justify-between text-xs">
+              <span>🍓</span><span>🎀</span><span>🍓</span>
+            </div>
+          </div>
+          <!-- Bottom Tier -->
+          <div class="w-52 h-16 bg-gradient-to-b from-white to-pink-100 rounded-t-xl rounded-b-2xl border-2 border-pink-200 shadow-lg flex items-center justify-around px-3">
+            <span class="text-sm">💗</span>
+            <span class="text-sm">✨</span>
+            <span class="text-sm">💗</span>
+            <span class="text-sm">✨</span>
+            <span class="text-sm">💗</span>
+          </div>
+          <!-- Plate -->
+          <div class="w-60 h-3 bg-pink-200 rounded-full mt-0.5 shadow-sm"></div>
+        </div>
+
+        <div class="mt-8 flex justify-center gap-3">
+          <button
+            onclick="blowOutCandles()"
+            class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-semibold shadow-md transition transform active:scale-95 cursor-pointer"
+          >
+            Blow Candles 💨
+          </button>
+          <button
+            onclick="relightCandles()"
+            class="px-5 py-2.5 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 font-medium border border-pink-300 transition cursor-pointer"
+          >
+            Relight 🔥
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15-Slot Scrapbook Gallery Section -->
+    <section id="memories-gallery-section" class="max-w-6xl mx-auto">
+      <div class="bg-[#fffaf5]/90 backdrop-blur-sm rounded-3xl p-6 sm:p-10 border-2 border-pink-200 shadow-xl relative">
+        <div class="text-center mb-8">
+          <span class="inline-block px-4 py-1 rounded-full bg-pink-100 text-pink-600 text-sm font-semibold border border-pink-200 mb-3">
+            ✨ Scrapbook Of Her ✨
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-pink-600">
+            Some Jhalaks of My Jaanu😭💗🧿
+          </h2>
+        </div>
+
+        <!-- 15 Polaroid Slots Grid (2 cols mobile, 5 cols desktop = 3 neat rows of 5) -->
+        <div id="memories-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5 sm:gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Letter Section with 8 Surrounding Polaroid Frames -->
+    <section class="max-w-7xl mx-auto space-y-6">
+      <!-- Top Row: 2 Polaroids -->
+      <div class="flex justify-center gap-6 sm:gap-14 flex-wrap" id="polaroids-top"></div>
+
+      <!-- Middle Row: Left 2 Polaroids | Center Love Letter | Right 2 Polaroids -->
+      <div class="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-6">
+        <!-- Left Side -->
+        <div class="flex flex-row lg:flex-col gap-6 shrink-0" id="polaroids-left"></div>
+
+        <!-- Center Love Letter Card -->
+        <div class="w-full max-w-2xl bg-[#fffaf5] rounded-3xl p-7 sm:p-10 border-2 border-pink-200 shadow-2xl relative">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-5 py-1 rounded-full bg-pink-400 text-white text-sm font-semibold shadow-md">
+            💌 A Letter For You 🎀
+          </div>
+
+          <h3 class="font-hand text-3xl sm:text-4xl text-pink-600 font-bold mb-5 mt-2">
+            My Jaanuuuu,
+          </h3>
+
+          <div id="love-letter-body" class="font-sniglet text-base sm:text-lg leading-relaxed text-[#5c2d50] space-y-4 whitespace-pre-line">
+Happy Birthday to the most precious girl in my entire universe! 💗
+
+Every single day with you feels softer, brighter, and happier. From your adorable smile to the way you make ordinary moments feel magical, I'm so endlessly grateful that you're mine.
+
+Here is a shayari for you:
+
+"Tum kajal nahi lagaogi toh bhi chalega, kyuki tumhari aankhein bina kaajal ke hi chamchamaati hai. Gajra tumhare liye bana hi nahi priye, tumhe toh yeh bikhri zulfein sajaati hai, yeh sajna sawarna tum nahi karogi toh bhi chalega kyuki mujhe woh sadhaaran si ladki aur bhi zyada pasand aati hai....."
+
+I hope this new year brings you all the giggles, love, peace, and blessings you deserve. Stay as sweet and lovely as you are, always. 🧿✨
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-pink-200/80 text-right">
+            <p class="font-hand text-2xl sm:text-3xl text-pink-600 font-bold">
+              Yours Forever,<br />
+              Tera apna Simyak Niggesh!!!💗💗
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Side -->
+        <div class="flex flex-row lg:flex-col gap-6 shrink-0" id="polaroids-right"></div>
+      </div>
+
+      <!-- Bottom Row: 2 Polaroids -->
+      <div class="flex justify-center gap-6 sm:gap-14 flex-wrap" id="polaroids-bottom"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pb-12 pt-6 text-pink-500/80 text-sm">
+      <p>Made with 💗, bows, and lots of love • Happy Birthday My Jaanu 🎀🧿</p>
+    </footer>
+  </main>
+
+  <!-- Hidden file input for photo uploads -->
+  <input type="file" id="hidden-photo-input" accept="image/*" class="hidden" />
+
+  <!-- Temporary Export Button: Bakes all localStorage photos into a final downloadable index.html -->
+  <button
+    id="export-final-btn"
+    onclick="exportFinalHTML()"
+    class="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-semibold text-sm shadow-xl border-2 border-white flex items-center gap-2 transition transform hover:scale-105 cursor-pointer"
+  >
+    <span>💾</span>
+    <span>Download Final HTML</span>
+  </button>
+
+  <script>
+    const POLAROID_STORAGE_KEY = 'kawaii_kitty_polaroids_v1';
+    const GALLERY_STORAGE_KEY = 'kawaii_kitty_memories_gallery_v1';
+
+    const LETTER_POLAROID_META = [
+      { id: 0, caption: 'My Cutie 💗', tilt: 'tilt-1', tape: 'bg-pink-200' },
+      { id: 1, caption: 'Fav Smile 🎀', tilt: 'tilt-2', tape: 'bg-purple-200' },
+      { id: 2, caption: 'Best Day ✨', tilt: 'tilt-3', tape: 'bg-rose-200' },
+      { id: 3, caption: 'Prettiest Girl 🌸', tilt: 'tilt-4', tape: 'bg-pink-300' },
+      { id: 4, caption: 'My World 💖', tilt: 'tilt-2', tape: 'bg-purple-200' },
+      { id: 5, caption: 'Forever Us 💍', tilt: 'tilt-5', tape: 'bg-rose-200' },
+      { id: 6, caption: 'Sweetest Soul 💕', tilt: 'tilt-3', tape: 'bg-pink-200' },
+      { id: 7, caption: 'Happy Bday 🎂', tilt: 'tilt-4', tape: 'bg-purple-200' }
+    ];
+
+    const GALLERY_EMOJIS = ['💗', '🎀', '✨', '🌸', '💖', '💕', '🍓', '🎂', '🦋', '🌷', '💍', '🌟', '🧸', '💝', '👑'];
+    const GALLERY_TILTS = ['tilt-1', 'tilt-2', 'tilt-3', 'tilt-4', 'tilt-5'];
+    const GALLERY_TAPES = ['bg-pink-200', 'bg-purple-200', 'bg-rose-200', 'bg-pink-300'];
+
+    const DEFAULT_STATE = {
+      loveMessage: `Happy Birthday to the most precious girl in my entire universe! 💗\n\nEvery single day with you feels softer, brighter, and happier. From your adorable smile to the way you make ordinary moments feel magical, I'm so endlessly grateful that you're mine.\n\nHere is a shayari for you:\n\n"Tum kajal nahi lagaogi toh bhi chalega, kyuki tumhari aankhein bina kaajal ke hi chamchamaati hai. Gajra tumhare liye bana hi nahi priye, tumhe toh yeh bikhri zulfein sajaati hai, yeh sajna sawarna tum nahi karogi toh bhi chalega kyuki mujhe woh sadhaaran si ladki aur bhi zyada pasand aati hai....."\n\nI hope this new year brings you all the giggles, love, peace, and blessings you deserve. Stay as sweet and lovely as you are, always. 🧿✨`
+    };
+
+    let polaroidPhotos = {};
+    let galleryPhotos = {};
+    let activeUploadTarget = null; // { type: 'polaroid' | 'gallery', index: number }
+
+    function loadSavedPhotos() {
+      try {
+        polaroidPhotos = JSON.parse(localStorage.getItem(POLAROID_STORAGE_KEY) || '{}') || {};
+      } catch (e) {
+        polaroidPhotos = {};
+      }
+      try {
+        galleryPhotos = JSON.parse(localStorage.getItem(GALLERY_STORAGE_KEY) || '{}') || {};
+      } catch (e) {
+        galleryPhotos = {};
+      }
+    }
+
+    function savePhotos() {
+      try {
+        localStorage.setItem(POLAROID_STORAGE_KEY, JSON.stringify(polaroidPhotos));
+        localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryPhotos));
+      } catch (e) {
+        alert('Storage limit reached! Try uploading smaller/compressed photos.');
+      }
+    }
+
+    function createPolaroidElement(type, index, caption, tilt, tapeColor, imgSrc, widthClass = 'w-40 sm:w-44') {
+      const card = document.createElement('div');
+      card.className = `polaroid-card ${tilt} ${widthClass} flex flex-col items-center`;
+      card.dataset.slotType = type;
+      card.dataset.slotIndex = index;
+
+      const tape = document.createElement('div');
+      tape.className = `washi-tape ${tapeColor}`;
+      card.appendChild(tape);
+
+      const frame = document.createElement('div');
+      frame.className = 'w-full aspect-square rounded-lg bg-pink-50 border border-pink-100 overflow-hidden flex items-center justify-center relative';
+
+      if (imgSrc) {
+        const img = document.createElement('img');
+        img.src = imgSrc;
+        img.alt = caption;
+        img.className = 'w-full h-full object-cover';
+        frame.appendChild(img);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'polaroid-remove-btn';
+        removeBtn.innerHTML = '✕';
+        removeBtn.title = 'Remove photo';
+        removeBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (type === 'polaroid') delete polaroidPhotos[index];
+          else delete galleryPhotos[index];
+          savePhotos();
+          renderAllPhotos();
+        };
+        card.appendChild(removeBtn);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'text-center text-pink-300 select-none upload-placeholder';
+        placeholder.innerHTML = `<div class="text-2xl mb-1">📷</div><div class="text-[11px] font-medium">Tap to add</div>`;
+        frame.appendChild(placeholder);
+      }
+
+      card.appendChild(frame);
+
+      const label = document.createElement('p');
+      label.className = 'font-hand text-sm sm:text-base text-pink-600 mt-2 text-center leading-tight';
+      label.textContent = caption;
+      card.appendChild(label);
+
+      card.onclick = () => {
+        activeUploadTarget = { type, index };
+        document.getElementById('hidden-photo-input').click();
+      };
+
+      return card;
+    }
+
+    function renderAllPhotos() {
+      // Letter Polaroids
+      const top = document.getElementById('polaroids-top');
+      const left = document.getElementById('polaroids-left');
+      const right = document.getElementById('polaroids-right');
+      const bottom = document.getElementById('polaroids-bottom');
+      [top, left, right, bottom].forEach(el => (el.innerHTML = ''));
+
+      LETTER_POLAROID_META.forEach((item, idx) => {
+        const el = createPolaroidElement(
+          'polaroid',
+          item.id,
+          item.caption,
+          item.tilt,
+          item.tape,
+          polaroidPhotos[item.id]
+        );
+        if (idx < 2) top.appendChild(el);
+        else if (idx < 4) left.appendChild(el);
+        else if (idx < 6) right.appendChild(el);
+        else bottom.appendChild(el);
+      });
+
+      // 15-Slot Gallery
+      const grid = document.getElementById('memories-grid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 15; i++) {
+        const el = createPolaroidElement(
+          'gallery',
+          i,
+          GALLERY_EMOJIS[i],
+          GALLERY_TILTS[i % GALLERY_TILTS.length],
+          GALLERY_TAPES[i % GALLERY_TAPES.length],
+          galleryPhotos[i],
+          'w-full'
+        );
+        grid.appendChild(el);
+      }
+    }
+
+    document.getElementById('hidden-photo-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeUploadTarget) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (activeUploadTarget.type === 'polaroid') {
+          polaroidPhotos[activeUploadTarget.index] = ev.target.result;
+        } else {
+          galleryPhotos[activeUploadTarget.index] = ev.target.result;
+        }
+        savePhotos();
+        renderAllPhotos();
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    /* --- Blow Out Candles ---
